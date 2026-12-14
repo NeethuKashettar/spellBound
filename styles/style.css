@@ -1,0 +1,44 @@
+html,
+body {
+  display:flex;
+  margin: 0;
+  padding: 0;
+  background-image:url("../images/background.jpg");
+  background-size: cover;
+  width: 100%;
+  height: 100%;
+  overflow: auto;
+ 
+}
+#start-screen{
+    flex-wrap: wrap;
+   /*justify-content: space-evenly; */
+}
+#Key-container, #description{
+    background-color: rgba(106, 40, 173, 0.445);
+    margin:100px;
+    padding:10px;
+    width:35%;
+    height:35%;
+    border-radius:50px;
+    color: aliceblue;
+    
+}
+        
+#start-button{
+background-color: rgba(106, 40, 173, 0.445);
+display:block;
+justify-content: center;
+margin:20px;
+padding:10px;
+width:20%;
+height:20%;
+border-radius:20px;
+color :aliceblue;
+
+}
+
+#end-screen{
+    display :none;
+
+}
