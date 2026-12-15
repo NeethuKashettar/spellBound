@@ -1,6 +1,6 @@
 class Game{
     constructor(){
-         this.startScreen = document.getElementById('start-screen')
+        this.startScreen = document.getElementById('start-screen')
         this.gameScreen = document.getElementById('game-screen')
         this.gameEndScreen = document.getElementById('end-screen')
 
