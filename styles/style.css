@@ -10,11 +10,17 @@ body {
   overflow: auto;
  
 }
-#start-screen{
-    flex-wrap: wrap;
-   /*justify-content: space-evenly; */
+
+#title{
+    text-align: center;
+    font-size: 5rem;
+    color: aliceblue;
+    margin-left:400px;
+    
 }
+
 #Key-container, #description{
+    
     background-color: rgba(106, 40, 173, 0.445);
     margin:100px;
     padding:10px;
