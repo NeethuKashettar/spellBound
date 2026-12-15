@@ -1,5 +1,5 @@
 class Player{
-    construtor(gameScreen,left,top,width,height,imageSource){
+    constructor(gameScreen,left,top,width,height,imageSource){
         this.health = 100;
         this.gameScreen = gameScreen;
         this.left = left;
@@ -9,6 +9,8 @@ class Player{
         this.directionX = 0
         this.directionY = 0
         this.element = document.createElement('img')
+        this.facingX = 0;
+        this.facingY = 0;
 
         this.element.src = imageSource
         this.element.style.position = 'absolute'
@@ -16,16 +18,55 @@ class Player{
         this.element.style.height = `${this.height}px`
         this.element.style.top = `${this.top}px`
         this.element.style.left = `${this.left}px`
-        this.gameScreen.appendChild(this.image)
+        this.gameScreen.appendChild(this.element)
 
     }
-    move(){
+    move() {
+        if (this.directionX !== 0 || this.directionY !== 0) {
+        this.facingX = this.directionX;
+        this.facingY = this.directionY;
+    }
+        this.left += this.directionX;
+        this.top += this.directionY;
 
+        if (this.left <= 10) {
+            this.left = 10;
+        }
+        if (this.top < 10) {
+            this.top = 10;
+        }
+
+        // handles right hand side
+        if (this.left > this.gameScreen.offsetWidth - this.width - 10) {
+            this.left = this.gameScreen.offsetWidth - this.width - 10;
+        }
+
+        // handles bottom side
+        if (this.top > this.gameScreen.offsetHeight - this.height - 10) {
+            this.top = this.gameScreen.offsetHeight - this.height - 10;
+        }
+         //console.log(this.element.getBoundingClientRect())
+        this.updatePosition()
+    }
+
+    updatePosition() {
+        this.element.style.left = `${this.left}px`
+        this.element.style.top = `${this.top}px`
     }
     
-    attack(){
-
-    }
+    attack() {
+    const spellSize = 40;
+    const startLeft = this.left + this.width / 2 - spellSize / 2;
+    const startTop = this.top + this.height / 2 - spellSize / 2;
+    return new Spells(
+        this.gameScreen,
+        startLeft,
+        startTop,
+        this.facingX,
+        this.facingY,
+        "./images/spellTemp.jpg"   // put any image here
+    );
+}
 
 
     receiveDamage(){

@@ -1,12 +1,14 @@
 class Spells{
-    construtor(gameScreen,left,top,width,height,imageSource){
+   
+     constructor(gameScreen,left,top,directionX,directionY,imageSource){
         this.gameScreen = gameScreen;
         this.left = left;
         this.top = top;
-        this.width = width;
-        this.height = height;
-        this.directionX = 0
-        this.directionY = 0
+        this.width = 40;
+        this.height = 40;
+        this.directionX = directionX
+        this.directionY = directionY
+        this.speed =8
         this.element = document.createElement('img')
 
         this.element.src = imageSource
@@ -15,8 +17,23 @@ class Spells{
         this.element.style.height = `${this.height}px`
         this.element.style.top = `${this.top}px`
         this.element.style.left = `${this.left}px`
-        this.gameScreen.appendChild(this.image)
+        this.gameScreen.appendChild(this.element)
 
     }
-    
+     move() {
+        this.left += this.directionX * this.speed;
+        this.top += this.directionY * this.speed;
+        this.element.style.left = `${this.left}px`;
+        this.element.style.top = `${this.top}px`;
+    }
+    isOffScreen() {
+        return (
+            this.left < -this.width ||
+            this.top < -this.height ||
+            this.left > this.gameScreen.offsetWidth ||
+            this.top > this.gameScreen.offsetHeight
+        );
+    }
 }
+
+
