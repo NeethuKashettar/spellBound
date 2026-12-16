@@ -38,12 +38,14 @@ class Spells{
     didCollide(wizard) {
         const spellRect = this.element.getBoundingClientRect()
         const wizardRect = wizard.element.getBoundingClientRect()
+        console.log("1" + spellRect.left);
+        console.log("2" + wizardRect.right);
         if (
-            spellRect.left > wizardRect.right ||
-            spellRect.right > wizardRect.left ||
-            spellRect.top > wizardRect.bottom ||
+            spellRect.left < wizardRect.right  &&
+            spellRect.right > wizardRect.left &&
+            spellRect.top < wizardRect.bottom &&
             spellRect.bottom > wizardRect.top
-        ) {
+        ) {console.log("inside if");
             return true;
         } else {
             return false;

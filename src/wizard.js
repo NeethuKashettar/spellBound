@@ -3,7 +3,7 @@ class Wizard{
 
 
     constructor(gameScreen,width,height,imageSource){
-        this.health = 1
+        this.health = 2
         this.gameScreen = gameScreen;
         this.left = Math.floor(Math.random() * 300 + 70);
         this.top = Math.floor(Math.random() * 300 + 70);
