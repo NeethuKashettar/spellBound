@@ -4,6 +4,7 @@ class Wizard{
 
     constructor(gameScreen,width,height,imageSource){
         this.health = 2
+        this.spells = []
         this.gameScreen = gameScreen;
         this.left = Math.floor(Math.random() * 300 + 70);
         this.top = Math.floor(Math.random() * 300 + 70);
@@ -12,7 +13,7 @@ class Wizard{
         this.directionX = 0
         this.directionY = 0
         this.lastMove = 0;
-        /*this.wizards = [{
+               /*this.wizards = [{
             name: 'Draco Malfoy', health: 2  
             }, 
             { name: 'Lucius Malfoy', health: 5
@@ -32,44 +33,47 @@ class Wizard{
    
 
     move() {
-       // if (this.directionX !== 0 || this.directionY !== 0) {
-        //this.facingX = this.directionX;
-        //this.facingY = this.directionY;
-       // }
-        //this.left += this.directionX;
-        //this.top += this.directionY;
+      
         const now = Date.now();                    // current time in milliseconds
         if (now - this.lastMove < 1000) return;    // jumped less than 1 second ago? stop here
         this.lastMove = now; 
        
         this.left = Math.random() *  (this.gameScreen.offsetWidth - this.width-20);
         this.top =  Math.random() *  (this.gameScreen.offsetHeight - this.height-20);
-console.log(this.left)
-console.log(this.top)
-       /* if (this.left <= 10) {
-            this.left = 10;
-        }
-        if (this.top < 10) {
-            this.top = 10;
-        }
+        //console.log(this.left)
+        //console.log(this.top)
+        
+       
 
-        // handles right hand side
-        if (this.left > this.gameScreen.offsetWidth - this.width - 10) {
-            this.left = this.gameScreen.offsetWidth - this.width - 10;
-        }
-
-        // handles bottom side
-        if (this.top > this.gameScreen.offsetHeight - this.height - 10) {
-            this.top = this.gameScreen.offsetHeight - this.height - 10;
-        }*/
-         //console.log(this.element.getBoundingClientRect())
         this.updatePosition()
-    }
+
+            }
 
     updatePosition() {
          //setInterval(() => {
         this.element.style.left = `${this.left}px`
         this.element.style.top = `${this.top}px`
          //}, 400);
+    }
+
+    attack(player){
+    const spellSize = 40;
+    const startLeft = this.left + this.width / 2 - spellSize / 2;
+    const startTop = this.top + this.height / 2 - spellSize / 2;
+
+    this.facingX = player.left
+    this.facingY = player.top
+    console.log("wizardSpell")
+
+       return new Spells(
+        this.gameScreen,
+        startLeft,
+        startTop,
+        this.facingX,
+        this.facingY,
+        "./images/spellTemp.png"   // put any image here
+    );
+        
+
     }
 }
