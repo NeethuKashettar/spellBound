@@ -2,7 +2,6 @@ window.onload = function () {
   const startButton = document.getElementById("start-button");
   const restartButton = document.getElementById("restart-button");
 
-
   startButton.addEventListener("click", function () {
     startGame();
   });
@@ -16,7 +15,6 @@ window.onload = function () {
 
 
   function handleKeyDown(event) {
-
     if (event.key === 'a') {
       game.player.directionX = -1
     }
