@@ -14,10 +14,9 @@ class Game{
         );
          this.wizard = new Wizard(
         this.gameScreen,
-        500,
-        100,
-        150,
-        "./images/wizard.jpg"
+        120,
+        120,
+        "./images/wizard.png"
         );
         this.height = 1000
         this.width = 1000
@@ -47,26 +46,38 @@ class Game{
     }
     castSpell() {
     this.spells.push(this.player.attack());
-}
+    //console.log("spells count:", this.spells.length);
+    }
     update() {
         //player move
-        this.player.move();
-       for (let i = 0; i < this.spells.length; i++) {
-    const spell = this.spells[i];
-    spell.move();
+            this.player.move();
+        for (let i = 0; i < this.spells.length; i++) {
+        const spell = this.spells[i];
+        spell.move();
+        //if(spell.didCollide(this.wizard)){
+            if(spell.didCollide(this.wizard)){
+            const wizard = this.wizard;
+            wizard.health --;
+            if(wizard.health < 1){
+                wizard.element.remove();
+                console.log(wizard.health);
+            }
+    }
 
     if (spell.isOffScreen()) {
         spell.element.remove();
         this.spells.splice(i, 1);
         i--;
+        }
     }
-
     //wizard move
-    this.wizard.move();
+        this.wizard.move();
+        
 }
 
+}
         /*
-        // Check for collision and if an obstacle is still on the screen
+        // Check for collision and if Wizard is still on the screen
         for (let i = 0; i < this.obstacles.length; i++) {
             const obstacle = this.obstacles[i];
             obstacle.move();
@@ -93,18 +104,18 @@ class Game{
                 i--;
             }
         }
-        */
+        
         // If the lives are 0, end the game
         if (this.health === 0) {
             this.endGame();
-        }
+        }*/
 /*
         // Create a new obstacle based on a random probability
         // when there is no other obstacles on the screen
         if (Math.random() > 0.98 && this.obstacles.length < 1) {
             this.obstacles.push(new Obstacle(this.gameScreen));
         }*/
-    }
+
 
     /*endGame() {
         this.player.element.remove()
@@ -116,7 +127,7 @@ class Game{
         this.gameEndScreen.style.display = 'block'
     }*/
 
-}
+
 
 
         

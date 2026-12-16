@@ -11,7 +11,6 @@ class Player{
         this.element = document.createElement('img')
         this.facingX = 0;
         this.facingY = 0;
-
         this.element.src = imageSource
         this.element.style.position = 'absolute'
         this.element.style.width = `${this.width}px`
@@ -22,7 +21,7 @@ class Player{
 
     }
     move() {
-        if (this.directionX !== 0 || this.directionY !== 0) {
+       if (this.directionX !== 0 || this.directionY !== 0) {
         this.facingX = this.directionX;
         this.facingY = this.directionY;
     }
@@ -58,16 +57,18 @@ class Player{
     const spellSize = 40;
     const startLeft = this.left + this.width / 2 - spellSize / 2;
     const startTop = this.top + this.height / 2 - spellSize / 2;
+
     return new Spells(
         this.gameScreen,
         startLeft,
         startTop,
         this.facingX,
         this.facingY,
-        "./images/spellTemp.jpg"   // put any image here
+        "./images/spellTemp.png"   // put any image here
     );
+    
 }
-
+ 
 
     receiveDamage(){
         

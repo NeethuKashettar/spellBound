@@ -61,8 +61,23 @@ border-radius:20px;
 color :aliceblue;
 font-size: 1.4rem;
 }
-
-#end-screen{
+#game-screen{
+    display: none;   
+}
+#healthBar{
+    background-color: rgba(106, 40, 173, 0.445);
+    margin:10px;
+    padding:10px;
+    width:20%;
+    height:10%;
+}
+#score{
+color :aliceblue;
+}
+#health{
+color :aliceblue;
+}
+#end-screen { 
     display :none;
 
 }

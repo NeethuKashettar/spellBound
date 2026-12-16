@@ -34,6 +34,21 @@ class Spells{
             this.top > this.gameScreen.offsetHeight
         );
     }
+
+    didCollide(wizard) {
+        const spellRect = this.element.getBoundingClientRect()
+        const wizardRect = wizard.element.getBoundingClientRect()
+        if (
+            spellRect.left > wizardRect.right ||
+            spellRect.right > wizardRect.left ||
+            spellRect.top > wizardRect.bottom ||
+            spellRect.bottom > wizardRect.top
+        ) {
+            return true;
+        } else {
+            return false;
+        }
+    }
 }
 
 
