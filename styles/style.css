@@ -1,6 +1,6 @@
 html,
 body {
-  display:flex;
+  
   margin: 0;
   padding: 0;
   background-image:url("../images/background.jpg");
@@ -15,17 +15,35 @@ body {
     text-align: center;
     font-size: 5rem;
     color: aliceblue;
-    margin-left:400px;
+    flex-basis: 100%;
+    margin: 0;
     
 }
 
-#Key-container, #description{
+#start-screen {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 5rem;
+    height: 100%;
+    
+
+}
+
+#start-screen .button-start {
+    display: flex;
+    justify-content: center;
+    flex-basis: 100%;
+}
+
+#key-container, #description{
     
     background-color: rgba(106, 40, 173, 0.445);
-    margin:100px;
+    margin:20px;
     padding:10px;
-    width:35%;
-    height:35%;
+    width:20%;
+    height:20%;
     border-radius:50px;
     color: aliceblue;
     
@@ -35,13 +53,13 @@ body {
 background-color: rgba(106, 40, 173, 0.445);
 display:block;
 justify-content: center;
-margin:20px;
+margin:20px auto;
 padding:10px;
-width:20%;
-height:20%;
+width:200px;
+height:75px;
 border-radius:20px;
 color :aliceblue;
-
+font-size: 1.4rem;
 }
 
 #end-screen{
