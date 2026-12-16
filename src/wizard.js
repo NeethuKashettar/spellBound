@@ -57,18 +57,30 @@ class Wizard{
     }
 
     attack(player){
-    const spellSize = 40;
-    const startLeft = this.left + this.width / 2 - spellSize / 2;
-    const startTop = this.top + this.height / 2 - spellSize / 2;
+        console.log(player);
+    const spellSize = 5;
+    const wizardX = this.left + this.width / 2 - spellSize / 2;
+    const wizardY = this.top + this.height / 2 - spellSize / 2;
+    const playerX = player.left + player.width / 2;
+    const playerY = player.top + player.height / 2;
 
-    this.facingX = player.left
-    this.facingY = player.top
+        // direction vector from wizard to player, normalized to length 1
+        //let facingX = playerX - wizardX;
+        //let facingY = playerY - wizardY;
+        //const length = Math.hypot(facingX, facingY) || 1;
+        //facingX /= length;
+        //facingY /= length;
+
+    this.facingX = playerX
+    this.facingY = playerY
+    //this.facingX = 0
+    //this.facingY = 0
     console.log("wizardSpell")
 
        return new Spells(
         this.gameScreen,
-        startLeft,
-        startTop,
+        wizardX,
+        wizardY,
         this.facingX,
         this.facingY,
         "./images/spellTemp.png"   // put any image here

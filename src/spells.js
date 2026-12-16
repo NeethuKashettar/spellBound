@@ -8,7 +8,7 @@ class Spells{
         this.height = 40;
         this.directionX = directionX
         this.directionY = directionY
-        this.speed =8
+        this.speed = 8
         this.element = document.createElement('img')
 
         this.element.src = imageSource

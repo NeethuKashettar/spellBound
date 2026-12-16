@@ -52,10 +52,10 @@ class Game{
         //player move
             this.player.move();
         for (let i = 0; i < this.playerSpells.length; i++) {
-        const spell = this.playerSpells[i];
-        spell.move();
+        const playerSpell = this.playerSpells[i];
+        playerSpell.move();
         //if(spell.didCollide(this.wizard)){
-            if(spell.didCollide(this.wizard)){
+            if(playerSpell.didCollide(this.wizard)){
             const wizard = this.wizard;
             wizard.health --;
             if(wizard.health < 1){
@@ -64,8 +64,8 @@ class Game{
             }
     }
 
-        if (spell.isOffScreen()) {
-        spell.element.remove();
+        if (playerSpell.isOffScreen()) {
+        playerSpell.element.remove();
         this.playerSpells.splice(i, 1);
         i--;
         }
@@ -73,16 +73,19 @@ class Game{
         
         this.wizard.move();
 
-        this.wizardSpells.push(this.wizard.attack(this.player));
+        const playerRect = this.player.element.getBoundingClientRect();
+        this.wizardSpells.push(this.wizard.attack(playerRect));
+       // this.player = this.player.element.getBoundingClientRect()
+        //this.wizardSpells.push(this.wizard.attack(this.player));
         
-        for (let i = 0; i < this.wizardSpells.length; i++) {
-        const wizardSpell = this.wizardSpells[i];
+        for (let j = 0; j < this.wizardSpells.length; j++) {
+        const wizardSpell = this.wizardSpells[j];
         wizardSpell.move();
 
-        if (spell.isOffScreen()) {
-        spell.element.remove();
-        this.wizardSpells.splice(i, 1);
-        i--;
+        if (wizardSpell.isOffScreen()) {
+        wizardSpell.element.remove();
+        this.wizardSpells.splice(j, 1);
+        j--;
         }
     }
 
