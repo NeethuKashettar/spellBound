@@ -40,6 +40,7 @@ body {
 #key-container, #description{
     
     background-color: rgba(106, 40, 173, 0.445);
+    border: 1px solid aliceblue;
     margin:20px;
     padding:10px;
     width:20%;
@@ -79,5 +80,26 @@ color :aliceblue;
 }
 #end-screen { 
     display :none;
+    align-items: center;
+}
 
+#end-screen > h1 {
+    text-align: center;
+    font-size: 5rem;
+    color: aliceblue;
+    flex-basis: 100%;
+    margin: 0;
+}
+
+#restart-button {
+    background-color: rgba(106, 40, 173, 0.445);
+    display:block;
+    justify-content: center;
+    margin:20px auto;
+    padding:10px;
+    width:200px;
+    height:75px;
+    border-radius:20px;
+    color :aliceblue;
+    font-size: 1.4rem;
 }

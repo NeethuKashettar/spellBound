@@ -45,7 +45,7 @@ class Spells{
             spellRect.top < playerRect.bottom &&
             spellRect.bottom > playerRect.top
         ) {console.log("inside player collide");
-            return true;
+            return true; 
         } else {
             return false;
         }

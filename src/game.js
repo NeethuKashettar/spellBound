@@ -54,9 +54,12 @@ class Game {
             playerSpell.move();
             //if(spell.didCollide(this.wizard)){
             if (playerSpell.didCollideWizard(this.wizard)) {
+                this.playerSpells.splice(j,1);
+                playerSpell.element.remove();
                 const wizard = this.wizard;
-                wizard.health--;
-                 console.log("wizard health" + wizard.health);
+                wizard.health -=1;
+                console.log("wizard health" + wizard.health);       
+                
                 if (wizard.health < 1) {
                     wizard.element.remove();
                     this.player.score++;
@@ -91,10 +94,13 @@ class Game {
         for (let j = 0; j < this.wizardSpells.length; j++) {
             const wizardSpell = this.wizardSpells[j];
             wizardSpell.move();
-            if(wizardSpell.didCollidePlayer(this.player)){
+            if (wizardSpell.didCollidePlayer(this.player) ){
+                this.wizardSpells.splice(j,1);
+                wizardSpell.element.remove();
                 const player = this.player;
                 player.health--;
                  console.log("player health " + player.health);
+                
                 if (player.health < 1) {
                    
                    this.endGame();

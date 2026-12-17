@@ -12,6 +12,7 @@ class Player{
         this.element = document.createElement('img')
         this.facingX = 0;
         this.facingY = 0;
+        this.speed = 4;
         this.element.src = imageSource
         this.element.style.position = 'absolute'
         this.element.style.width = `${this.width}px`
@@ -26,8 +27,8 @@ class Player{
         this.facingX = this.directionX;
         this.facingY = this.directionY;
     }
-        this.left += this.directionX;
-        this.top += this.directionY;
+        this.left += this.directionX * this.speed;
+        this.top += this.directionY * this.speed;
 
         if (this.left <= 10) {
             this.left = 10;
