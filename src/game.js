@@ -129,3 +129,4 @@ class Game {
         this.gameEndScreen.style.display = 'block'
     }
 }
+

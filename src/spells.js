@@ -8,7 +8,7 @@ class Spells{
         this.height = 40;
         this.directionX = directionX
         this.directionY = directionY
-        this.speed = 4
+        this.speed = 8
         this.element = document.createElement('img')
 
         this.element.src = imageSource
@@ -44,8 +44,9 @@ class Spells{
             spellRect.right > playerRect.left &&
             spellRect.top < playerRect.bottom &&
             spellRect.bottom > playerRect.top
-        ) {console.log("inside player collide");
-            return true;
+        ) {
+            //console.log("inside player collide");
+            return true; 
         } else {
             return false;
         }
@@ -58,7 +59,8 @@ class Spells{
             spellRect.right > wizardRect.left &&
             spellRect.top < wizardRect.bottom &&
             spellRect.bottom > wizardRect.top
-        ) {console.log("inside wizard collide");
+        ) {
+            //console.log("inside wizard collide");
             return true;
         } else {
             return false;

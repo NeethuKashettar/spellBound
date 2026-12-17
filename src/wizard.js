@@ -13,11 +13,6 @@ class Wizard{
         this.directionX = 0
         this.directionY = 0
         this.lastMove = 0;
-               /*this.wizards = [{
-            name: 'Draco Malfoy', health: 2  
-            }, 
-            { name: 'Lucius Malfoy', health: 5
-            }];*/
         this.element = document.createElement('img')
 
         this.element.src = imageSource
@@ -56,7 +51,7 @@ class Wizard{
         this.player = player;
         console.log(this.player);
         
-        console.log("inside wizard attack");
+        //console.log("inside wizard attack");
         const spellSize = 10;
         const wizardX = this.left + this.width / 2 - spellSize / 2;
         const wizardY = this.top + this.height / 2 - spellSize / 2;
@@ -70,7 +65,7 @@ class Wizard{
         facingX /= length;
         facingY /= length;
  
-    console.log("wizardSpell");
+    //console.log("wizardSpell");
 
        return new Spells(
         this.gameScreen,
