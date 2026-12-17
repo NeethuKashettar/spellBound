@@ -53,13 +53,14 @@ class Game {
             const playerSpell = this.playerSpells[i];
             playerSpell.move();
             //if(spell.didCollide(this.wizard)){
-            if (playerSpell.didCollide(this.wizard)) {
+            if (playerSpell.didCollideWizard(this.wizard)) {
                 const wizard = this.wizard;
                 wizard.health--;
+                 console.log("wizard health" + wizard.health);
                 if (wizard.health < 1) {
                     wizard.element.remove();
                     this.player.score++;
-                    console.log(wizard.health);
+                    console.log("wizard health is 0" + wizard.health);
                     console.log(this.player.score);
                 }
 
@@ -72,21 +73,36 @@ class Game {
             }
         }
         //wizard move
-        //this.wizard.move();
-        // const playerRect = this.player.element.getBoundingClientRect();
 
         if (this.wizard.move()) {
+            console.log("left" + this.wizard.left);
+            console.log("top" + this.wizard.top);
+            
             if (this.wizardSpells.length < 1) {
+               // const delaySpell = setTimeout((
                 this.wizardSpells.push(this.wizard.attack(this.player));
+                //,1000);
             }
+            //clearTimeout(delaySpell);
             console.log(this.wizardSpells)
         }
-        // this.player = this.player.element.getBoundingClientRect()
-        //this.wizardSpells.push(this.wizard.attack(this.player));
+       
 
         for (let j = 0; j < this.wizardSpells.length; j++) {
             const wizardSpell = this.wizardSpells[j];
             wizardSpell.move();
+            if(wizardSpell.didCollidePlayer(this.player)){
+                const player = this.player;
+                player.health--;
+                 console.log("player health " + player.health);
+                if (player.health < 1) {
+                   
+                   this.endGame();
+                   
+                }
+
+            }
+
             console.log("inside wizard spell");
             if (wizardSpell.isOffScreen()) {
                 wizardSpell.element.remove();
@@ -95,5 +111,17 @@ class Game {
             }
         }
 
+    }
+
+     endGame() {
+        this.player.element.remove()
+        //this.obstacles.forEach(obstacle => {
+          //  obstacle.element.remove()
+        //})
+        this.wizard.element.remove(),
+    
+        this.gameIsOver = true
+        this.gameScreen.style.display = 'none'
+        this.gameEndScreen.style.display = 'block'
     }
 }

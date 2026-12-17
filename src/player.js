@@ -69,9 +69,5 @@ class Player{
     );
     
 }
- 
-
-    receiveDamage(){
-        
-    }
+    
 }

@@ -26,7 +26,7 @@ class Wizard{
         this.element.style.height = `${this.height}px`
         this.element.style.top = `${this.top}px`
         this.element.style.left = `${this.left}px`
-        this.element.style.transition = 'left 2.0s 0.4s ease, top 2.0s 0.4s ease'
+        this.element.style.transition = 'left 1.2s 0.4s ease, top 1.2s 0.4s ease'
         this.gameScreen.appendChild(this.element)
 
     }
@@ -40,6 +40,7 @@ class Wizard{
         this.top =  Math.random() *  (this.gameScreen.offsetHeight - this.height-20);
 
         this.updatePosition()
+
         return true
      }
 
@@ -51,7 +52,7 @@ class Wizard{
     }
 
     attack(player){
-        
+       // this.wizard = wizard;
         this.player = player;
         console.log(this.player);
         
@@ -68,9 +69,6 @@ class Wizard{
         const length = Math.hypot(facingX, facingY) || 1;
         facingX /= length;
         facingY /= length;
-
-        //this.facingX = playerX
-        //this.facingY = playerY
  
     console.log("wizardSpell");
 

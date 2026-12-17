@@ -8,7 +8,7 @@ class Spells{
         this.height = 40;
         this.directionX = directionX
         this.directionY = directionY
-        this.speed = 8
+        this.speed = 4
         this.element = document.createElement('img')
 
         this.element.src = imageSource
@@ -35,17 +35,30 @@ class Spells{
         );
     }
 
-    didCollide(wizard) {
+    didCollidePlayer(player) {
+        const spellRect = this.element.getBoundingClientRect()
+        const playerRect = player.element.getBoundingClientRect()
+        
+        if (
+            spellRect.left < playerRect.right  &&
+            spellRect.right > playerRect.left &&
+            spellRect.top < playerRect.bottom &&
+            spellRect.bottom > playerRect.top
+        ) {console.log("inside player collide");
+            return true;
+        } else {
+            return false;
+        }
+    }
+    didCollideWizard(wizard) {
         const spellRect = this.element.getBoundingClientRect()
         const wizardRect = wizard.element.getBoundingClientRect()
-        console.log("1" + spellRect.left);
-        console.log("2" + wizardRect.right);
         if (
             spellRect.left < wizardRect.right  &&
             spellRect.right > wizardRect.left &&
             spellRect.top < wizardRect.bottom &&
             spellRect.bottom > wizardRect.top
-        ) {console.log("inside if");
+        ) {console.log("inside wizard collide");
             return true;
         } else {
             return false;
