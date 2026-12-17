@@ -1,6 +1,7 @@
 class Player{
     constructor(gameScreen,left,top,width,height,imageSource){
-        this.health = 100;
+        this.health = 5;
+        this.score = 0;
         this.gameScreen = gameScreen;
         this.left = left;
         this.top = top;

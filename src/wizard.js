@@ -3,11 +3,11 @@ class Wizard{
 
 
     constructor(gameScreen,width,height,imageSource){
-        this.health = 2
+        this.health = 3
         this.spells = []
         this.gameScreen = gameScreen;
-        this.left = Math.floor(Math.random() * 300 + 70);
-        this.top = Math.floor(Math.random() * 300 + 70);
+        this.left = Math.floor(Math.random() * 300 + 1000);
+        this.top = Math.floor(Math.random() * 300 + 200);
         this.width = width;
         this.height = height;
         this.directionX = 0
@@ -30,8 +30,6 @@ class Wizard{
         this.gameScreen.appendChild(this.element)
 
     }
-   
-
     move() {
       
         const now = Date.now();                    // current time in milliseconds
@@ -40,14 +38,10 @@ class Wizard{
        
         this.left = Math.random() *  (this.gameScreen.offsetWidth - this.width-20);
         this.top =  Math.random() *  (this.gameScreen.offsetHeight - this.height-20);
-        //console.log(this.left)
-        //console.log(this.top)
-        
-       
 
         this.updatePosition()
-
-            }
+        return true
+     }
 
     updatePosition() {
          //setInterval(() => {
@@ -57,35 +51,37 @@ class Wizard{
     }
 
     attack(player){
-        console.log(player);
-    const spellSize = 5;
-    const wizardX = this.left + this.width / 2 - spellSize / 2;
-    const wizardY = this.top + this.height / 2 - spellSize / 2;
-    const playerX = player.left + player.width / 2;
-    const playerY = player.top + player.height / 2;
+        
+        this.player = player;
+        console.log(this.player);
+        
+        console.log("inside wizard attack");
+        const spellSize = 10;
+        const wizardX = this.left + this.width / 2 - spellSize / 2;
+        const wizardY = this.top + this.height / 2 - spellSize / 2;
+        const playerX = this.player.left + this.player.width / 2;
+        const playerY = this.player.top + this.player.height / 2;
 
         // direction vector from wizard to player, normalized to length 1
-        //let facingX = playerX - wizardX;
-        //let facingY = playerY - wizardY;
-        //const length = Math.hypot(facingX, facingY) || 1;
-        //facingX /= length;
-        //facingY /= length;
+        let facingX = playerX - wizardX;
+        let facingY = playerY - wizardY;
+        const length = Math.hypot(facingX, facingY) || 1;
+        facingX /= length;
+        facingY /= length;
 
-    this.facingX = playerX
-    this.facingY = playerY
-    //this.facingX = 0
-    //this.facingY = 0
-    console.log("wizardSpell")
+        //this.facingX = playerX
+        //this.facingY = playerY
+ 
+    console.log("wizardSpell");
 
        return new Spells(
         this.gameScreen,
         wizardX,
         wizardY,
-        this.facingX,
-        this.facingY,
+        facingX,
+        facingY,
         "./images/spellTemp.png"   // put any image here
     );
         
-
     }
 }
