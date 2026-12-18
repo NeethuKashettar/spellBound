@@ -4,7 +4,7 @@ class Wizard{
         this.health = 3
         this.spells = []
         this.gameScreen = gameScreen;
-        this.left = Math.floor(Math.random() * 300 + 700);
+        this.left = Math.floor(Math.random() * 300 + 1000);
         this.top = Math.floor(Math.random() * 300 + 200);
         this.width = width;
         this.height = height;

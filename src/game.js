@@ -18,8 +18,8 @@ class Game {
         //this.wizardArray = []; 
         this.wizard = new Wizard(
             this.gameScreen,
-            120,
-            120,
+            200,
+            200,
             "./images/Deatheater-Lumo.png"
         );
         /*this.wizard2 = new Wizard( 
@@ -77,9 +77,9 @@ class Game {
                     this.score.innerText = (`Score: ${this.player.score++}`);
                     this.wizard =new Wizard( 
                     this.gameScreen,
-                     150,
-                     150,
-                    "./images/Dementor.png");
+                     200,
+                     200,
+                    "./images/Dementor-Lumo.png");
                     }
                 }       
             if (playerSpell.isOffScreen()) {
