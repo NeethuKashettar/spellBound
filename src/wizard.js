@@ -73,7 +73,7 @@ class Wizard{
         wizardY,
         facingX,
         facingY,
-        "./images/spellTemp.png"   // put any image here
+        "./images/Deatheater-spell-Lumo.png"   // put any image here
     );
         
     }

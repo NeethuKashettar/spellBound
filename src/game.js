@@ -12,14 +12,14 @@ class Game {
             250,
             100,
             150,
-            "./images/playerTemp.png"
+            "./images/HP-Lumo.png"
         );
         //this.wizardArray = []; 
         this.wizard = new Wizard(
             this.gameScreen,
             120,
             120,
-            "./images/wizard.png"
+            "./images/Deatheater-Lumo.png"
         );
         /*this.wizard2 = new Wizard( 
             this.gameScreen,
@@ -79,7 +79,7 @@ class Game {
                     this.gameScreen,
                      120,
                      120,
-                    "./images/Dementor.png");
+                    "./images/Dementor-Lumo.png");
                     }
                     console.log(this.player.score);
             
@@ -126,7 +126,7 @@ class Game {
         this.wizard.element.remove() 
         this.gameIsOver = true
         this.gameScreen.style.display = 'none'
-        this.gameEndScreen.style.display = 'block'
+        this.gameEndScreen.style.display = 'flex'
     }
 }
 

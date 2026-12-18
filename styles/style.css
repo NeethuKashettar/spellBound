@@ -3,7 +3,7 @@ body {
   
   margin: 0;
   padding: 0;
-  background-image:url("../images/background.jpg");
+  background-image:url("../images/Background-Lumo.jpg");
   background-size: cover;
   width: 100%;
   height: 100%;
@@ -11,24 +11,30 @@ body {
  
 }
 
-#title{
-    text-align: center;
-    font-size: 5rem;
-    color: aliceblue;
-    flex-basis: 100%;
+#start-screen img {
+    display: block;
     margin: 0;
+    width: 500px;
     
 }
 
 #start-screen {
     display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
+    flex-direction: column;
     align-items: center;
-    gap: 5rem;
-    height: 100%;
+    justify-content: flex-start;
+    gap: 1rem;
+    font-family:'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif ;
+    font-weight: lighter;
     
 
+}
+
+.instructions {
+    display: flex;
+    justify-content: center;
+    align-items: stretch;
+    width: 100%;
 }
 
 #start-screen .button-start {
@@ -38,13 +44,13 @@ body {
 }
 
 #key-container, #description{
-    
     background-color: rgba(106, 40, 173, 0.445);
     border: 1px solid aliceblue;
+    box-shadow: 0 0 10px 2px rgba(0, 0, 0, 0.5);
     margin:20px;
     padding:10px;
     width:20%;
-    height:20%;
+    height:250px;
     border-radius:50px;
     color: aliceblue;
     
@@ -66,11 +72,18 @@ font-size: 1.4rem;
     display: none;   
 }
 #healthBar{
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: center;
     background-color: rgba(106, 40, 173, 0.445);
+    border: 1px solid aliceblue;
+    box-shadow: 0 0 10px 2px rgba(0, 0, 0, 0.5);
     margin:10px;
-    padding:10px;
+    padding:5px;
     width:20%;
-    height:10%;
+    height:15%;
+    border-radius: 40px;
 }
 #score{
 color :aliceblue;
@@ -78,17 +91,17 @@ color :aliceblue;
 #health{
 color :aliceblue;
 }
+
 #end-screen { 
     display :none;
+    flex-direction: column;
     align-items: center;
 }
 
-#end-screen > h1 {
-    text-align: center;
-    font-size: 5rem;
-    color: aliceblue;
-    flex-basis: 100%;
+#end-screen img {
+    background-image: "./images/Game-over-Lumo.png";
     margin: 0;
+    width: 500px;
 }
 
 #restart-button {
