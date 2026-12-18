@@ -29,6 +29,15 @@ body {
     
 
 }
+#playBtn{
+   /* background-image:url("../images/audio.png");*/
+    background-color: rgba(106, 40, 173, 0.445);
+    margin:5px;
+    padding:5px;
+    width:50px;
+    height:40px;
+    color: aliceblue;
+}
 
 .instructions {
     display: flex;
@@ -102,6 +111,11 @@ color :aliceblue;
     background-image: "./images/Game-over-Lumo.png";
     margin: 0;
     width: 500px;
+}
+#finalScore{
+    color :aliceblue;
+     text-align: center;
+      font-size: 2rem;
 }
 
 #restart-button {

@@ -1,17 +1,19 @@
 window.onload = function () {
   const startButton = document.getElementById("start-button");
   const restartButton = document.getElementById("restart-button");
+  const music = new Audio("./sounds/harryMusic.mp3");
+  const button = document.getElementById("playBtn");
+  music.loop = true;
+
    startButton.addEventListener("click", function () {
     startGame();
-  });
-
+   });
 
   function startGame() {
     console.log("start game");
     game = new Game()
     game.startGame()
   }
-
 
   function handleKeyDown(event) {
     if (event.key === 'a') {
@@ -33,7 +35,7 @@ window.onload = function () {
   window.addEventListener('keyup', (event) => {
   if (event.key === 'a' || event.key === 'd') game.player.directionX = 0;
   if (event.key === 'w' || event.key === 's') game.player.directionY = 0;
-});
+  });
   window.addEventListener('keydown', (e) => handleKeyDown(e))
 
   restartButton.addEventListener("click", function () {
@@ -43,4 +45,14 @@ window.onload = function () {
   function restartGame() {
     location.reload();
   }
+  button.addEventListener("click", () => {
+  if (music.paused) {
+    music.play();
+    button.textContent = "Mute";
+  } else {
+    music.pause();
+    music.currentTime = 0;   // go back to the start
+    button.textContent = "Play";
+  }
+  });
 };

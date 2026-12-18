@@ -8,6 +8,19 @@
   </head>
   <body>
     <div id="start-screen">
+      
+       <h1 id ="title">SpellBound</h1>
+        <div id="key-container">
+          <h1> Key Controls</h1>
+          <p>W-Move up,S-Move down,D-Move right,A-Move left
+            I-cast spells.
+            Spell moves in the direction of the player.
+          </p>
+        </div>
+        <div id="description">
+          <h1> Description</h1>
+          <p> Harry Potter is facing the Wizards and Dementors on his way to Hogwarts!!!!
+          </p>
         <img src="./images/spellBound-logo.png" alt="logo SpellBound">  
         <div class="instructions">
           <div id="key-container">
@@ -25,21 +38,25 @@
       <div class="button-start">
         <button id="start-button">Start</button>
       </div>
+      
     </div>
     <!-- #game-screen is initially hidden using CSS style display: none -->
     <div id="game-screen">
       <div id="healthBar">
         <h1 id="score">Score :</h1>
         <h1 id="health">Health :</h1>
+          <button id="playBtn">Music
+           <!-- <img src="./images/audio.png" alt="" class="audio-img" />-->
+          </button>
       </div>
       <div id="game-box">
-
       </div>
-      
     </div>
     <!-- #end-screen is initially hidden using CSS style display: none -->
     <div id="end-screen">
           
+          <h1>Game Over</h1>
+          <h2 id ="finalScore"></h2>
           <img src="./images/Game-over-Lumo.png">
           <br />
           <button id="restart-button">Restart</button>

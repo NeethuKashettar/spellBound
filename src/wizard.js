@@ -1,12 +1,10 @@
 
 class Wizard{
-
-
     constructor(gameScreen,width,height,imageSource){
         this.health = 3
         this.spells = []
         this.gameScreen = gameScreen;
-        this.left = Math.floor(Math.random() * 300 + 1000);
+        this.left = Math.floor(Math.random() * 300 + 700);
         this.top = Math.floor(Math.random() * 300 + 200);
         this.width = width;
         this.height = height;
@@ -28,7 +26,7 @@ class Wizard{
     move() {
       
         const now = Date.now();                    // current time in milliseconds
-        if (now - this.lastMove < 1000) return;    // jumped less than 1 second ago? stop here
+        if (now - this.lastMove < 1000) return;    
         this.lastMove = now; 
        
         this.left = Math.random() *  (this.gameScreen.offsetWidth - this.width-20);
@@ -53,8 +51,12 @@ class Wizard{
         
         //console.log("inside wizard attack");
         const spellSize = 10;
-        const wizardX = this.left + this.width / 2 - spellSize / 2;
-        const wizardY = this.top + this.height / 2 - spellSize / 2;
+        //const wizardX = this.left + this.width / 2 - spellSize / 2;
+        //const wizardY = this.top + this.height / 2 - spellSize / 2;
+        const screenRect = this.gameScreen.getBoundingClientRect();
+        const wizardRect = this.element.getBoundingClientRect();
+        const wizardX = wizardRect.left - screenRect.left + wizardRect.width / 2 - spellSize / 2;
+        const wizardY = wizardRect.top - screenRect.top + wizardRect.height / 2 - spellSize / 2;
         const playerX = this.player.left + this.player.width / 2;
         const playerY = this.player.top + this.player.height / 2;
 

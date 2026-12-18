@@ -6,6 +6,7 @@ class Game {
         this.gameEndScreen = document.getElementById('end-screen')
         this.score = document.getElementById('score')
         this.health = document.getElementById('health')
+        this.finalScore = document.getElementById('finalScore')
         this.player = new Player(
             this.gameScreen,
             100,
@@ -52,7 +53,6 @@ class Game {
         }, this.gameLoopFrequency)
 
     }
-
     gameLoop() {
         this.update()
         if (this.gameIsOver) {
@@ -75,28 +75,23 @@ class Game {
                 if (this.wizard.health < 1) {
                     this.wizard.element.remove();
                     this.score.innerText = (`Score: ${this.player.score++}`);
-                    new Wizard( 
+                    this.wizard =new Wizard( 
                     this.gameScreen,
-                     120,
-                     120,
-                    "./images/Dementor-Lumo.png");
+                     150,
+                     150,
+                    "./images/Dementor.png");
                     }
-                    console.log(this.player.score);
-            
                 }       
-        
             if (playerSpell.isOffScreen()) {
                 playerSpell.element.remove();
                 this.playerSpells.splice(i, 1);
                 i--;
             } 
         }
-            if (this.wizard.move()) {
-           
+        if (this.wizard.move()) {
             if (this.wizardSpells.length < 1) {
                 this.wizardSpells.push(this.wizard.attack(this.player));           
             }
-            
         }    
         
         for (let j = 0; j < this.wizardSpells.length; j++) {
@@ -108,7 +103,6 @@ class Game {
                 this.health.innerText = (`Health: ${this.player.health--}`);
                 
                 if (this.player.health < 1) {
-                   
                    this.endGame();                   
                 }
             }
@@ -125,6 +119,7 @@ class Game {
         this.player.element.remove()
         this.wizard.element.remove() 
         this.gameIsOver = true
+        this.finalScore.innerText = (`Your Score is: ${this.player.score}`);
         this.gameScreen.style.display = 'none'
         this.gameEndScreen.style.display = 'flex'
     }
