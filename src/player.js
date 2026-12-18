@@ -74,7 +74,7 @@ class Player{
         startTop,
         this.facingX,
         this.facingY,
-        "./images/spellTemp.png"   // put any image here
+        "./images/Player-spell-Lumo.png"   // put any image here
     );
     
 }

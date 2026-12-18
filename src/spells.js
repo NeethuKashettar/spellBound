@@ -4,8 +4,8 @@ class Spells{
         this.gameScreen = gameScreen;
         this.left = left;
         this.top = top;
-        this.width = 40;
-        this.height = 40;
+        this.width = 50;
+        this.height = 50;
         this.directionX = directionX
         this.directionY = directionY
         this.speed = 8

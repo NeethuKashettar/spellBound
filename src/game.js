@@ -13,14 +13,14 @@ class Game {
             250,
             100,
             150,
-            "./images/playerTemp.png"
+            "./images/HP-Lumo.png"
         );
         //this.wizardArray = []; 
         this.wizard = new Wizard(
             this.gameScreen,
-            120,
-            120,
-            "./images/wizard.png"
+            200,
+            200,
+            "./images/Deatheater-Lumo.png"
         );
         /*this.wizard2 = new Wizard( 
             this.gameScreen,
@@ -77,9 +77,9 @@ class Game {
                     this.score.innerText = (`Score: ${this.player.score++}`);
                     this.wizard =new Wizard( 
                     this.gameScreen,
-                     150,
-                     150,
-                    "./images/Dementor.png");
+                     200,
+                     200,
+                    "./images/Dementor-Lumo.png");
                     }
                 }       
             if (playerSpell.isOffScreen()) {
@@ -121,7 +121,7 @@ class Game {
         this.gameIsOver = true
         this.finalScore.innerText = (`Your Score is: ${this.player.score}`);
         this.gameScreen.style.display = 'none'
-        this.gameEndScreen.style.display = 'block'
+        this.gameEndScreen.style.display = 'flex'
     }
 }
 
