@@ -10,7 +10,7 @@ class Player{
         this.directionX = 0
         this.directionY = 0
         this.element = document.createElement('img')
-        this.facingX = 0;
+        this.facingX = 1;
         this.facingY = 0;
         this.speed = 8;
         this.element.src = imageSource
@@ -59,6 +59,14 @@ class Player{
     const spellSize = 40;
     const startLeft = this.left + this.width / 2 - spellSize / 2;
     const startTop = this.top + this.height / 2 - spellSize / 2;
+    let dirX = this.facingX;
+    let dirY = this.facingY;
+    if (dirX === 0 && dirY === 0) {
+        dirX = 1;
+    }
+    const len = Math.hypot(dirX, dirY);
+    dirX /= len;
+    dirY /= len;
 
     return new Spells(
         this.gameScreen,
