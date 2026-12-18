@@ -35,4 +35,7 @@ Node.js
 
 ## Clone the repository
 
-git clone https://
+git clone https://github.com/NeethuKashettar/spellBound.git
+
+## Developers
+Neethu Kashettar & Khadija Bellahcen
