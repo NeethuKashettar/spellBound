@@ -27,11 +27,11 @@ Enemies appear and move randomly and you, as the player, can move across the scr
 
 ## 
 
-HTML
-CSS
-JavaScript
-DOM Manipulation
-Node.js
+- HTML
+- CSS
+- JavaScript
+- DOM Manipulation
+- Node.js
 
 ## Clone the repository
 
